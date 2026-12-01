@@ -8,7 +8,22 @@ body {
   background: #041220;
   color: #fff;
 }
-
+ /* Aviso Legal */
+.legal-box {
+  margin: 20px auto;
+  width: 90%;
+  background: rgba(0,0,0,0.35);
+  padding: 15px;
+  border-radius: 10px;
+  color: #ccc;
+  border: 1px solid #0099ff;
+  backdrop-filter: blur(6px);
+}
+.legal-box summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #0099ff;
+}
 /* ==== Topbar ==== */
 .topbar {
   display: flex;
@@ -767,4 +782,142 @@ footer a:hover {
   gap: 12px;
   justify-content: center;
   margin-top: 16px;
+}
+
+/* Boton de registro */
+.btnBlue {
+  background: #0099ff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+/* COMENTARIOS GENERALES */
+
+.general-comments {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    color: white;
+}
+
+.general-comments h2 {
+    margin-bottom: 20px;
+}
+
+#generalComment {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    box-sizing: border-box;
+    resize: vertical;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#generalCommentsList {
+    margin-top: 25px;
+}
+
+.general-comment {
+    background: #071223;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.general-comment strong {
+    color: #0099ff;
+}
+
+.general-comment p {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.general-comment small {
+    color: #999;
+}
+
+/* estilos del logo de peliculas */
+.movie-logo {
+    max-width: 350px;
+    max-height: 120px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* botones fade */
+/* 🎬 Reproductor de película */
+#videoContainer {
+    position: relative;
+}
+#moviePlayer {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 5;
+    border: none;
+}
+
+/* ✨ Desvanecer información y botones */
+.movie-hero .controls,
+.movie-hero .overlay {
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+/* Cuando comienza la película */
+.movie-hero.movie-playing .controls,
+.movie-hero.movie-playing .overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Mostrar el reproductor */
+.movie-hero.movie-playing #moviePlayer {
+    display: block;
+}
+/* transicion */
+.movie-hero {
+    transition: background-image 0.7s ease;
+}
+
+#bgVideo {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#bgVideo.trailer-visible {
+    opacity: 1;
+}
+/* Capa del póster */
+#posterLayer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1;
+    transition: opacity 1s ease;
+    z-index: 0;
+}
+
+/* Desvanecer el póster cuando aparece el tráiler */
+#posterLayer.poster-hidden {
+    opacity: 0;
+}
+
+/* El tráiler debe estar encima del póster */
+#videoContainer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
