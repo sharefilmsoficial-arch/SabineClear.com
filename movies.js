@@ -1,47 +1,63 @@
 // movies.js — versión corregida compatible con index.html
 
 const sampleTrailer = "https://www.w3schools.com/html/mov_bbb.mp4"; // Tráiler genérico temporal
-const loading = "icons/loading.gif";
-const image = "icons/image-loading.gif";
+const loading = "iconos/loading.gif";
+const image = "iconos/image-loading.gif";
 const MOVIES = [
   {
     id: "spiderman-into-the-spiderverse",
     title: "Spiderman: Un Nuevo Universo",
     year: 2018,
-    duration: "1h 56min",
+    duration: "1h 56m",
     rating: "A",
     genres: ["Animación", "Aventura","Infantil","Acción"],
     description: "Luego de ser mordido por una araña radioactiva, el joven Miles Morales desarrolla misteriosos poderes que lo transforman en el Hombre Araña. Ahora deberá usar sus nuevas habilidades ante el malvado Kingpin, un enorme demente que puede abrir portales hacia otros universos.",
     trailerUrl: "trailers/spiderman-into-the-spiderverse.mp4",
+    keywords: [
+    "miles morales",
+    "Spiderman Negro",
+    "spider-man"
+    ],
     image: "images/spiderman-into-the-spiderverse.webp",
     post : "posters/spiderman-into-the-spiderverse.webp",
     movie: "https://drive.google.com/file/d/1Gp-v1xvRausPDh9c88yxOSFusXM9dkwE/preview",
-    producer: ["Sony Pictures Entertainment","Marvel Entertainment","Columbia Pictures","Sony Pictures Animation","Avi Arad Productions","Lord Miller"]
+    logo: "logos/spiderman-into-the-spiderverse.webp"
   },
   {
     id: "spiderman2-across-the-spiderverse",
     title: "Spider-Man 2: A través del Spiderverso",
     year: 2023,
-    duration: "2h 20min 05s",
+    duration: "2h 20m",
     rating: "PG",
     genres: ["Animación", "Acción", "Aventura", "Superhéroes"],
     description: "Después de reunirse con Gwen Stacy, el amigable vecino de tiempo completo de Brooklyn Spiderman, es lanzado a través del multiverso, donde se encuentra a un equipo de gente araña encomendada con proteger su mera existencia.",
     image: "images/spiderman2-across-the-spiderverse.webp",
     post: "posters/spiderman2-across-the-spiderverse.webp",
     trailerUrl: "trailers/across-the-spiderverse.mp4",
-    movie: "https://drive.google.com/file/d/11SMv4hmFUM71MWcPYm5qXf5j-tJgeAWp/preview"
+    keywords: [
+    "miles morales",
+    "Spiderman Negro",
+    "spider-man"
+    ],
+    movie: "https://drive.google.com/file/d/11SMv4hmFUM71MWcPYm5qXf5j-tJgeAWp/preview",
+    logo: "logos/spiderman2-across-the-spiderverse.webp"
   },
   {
     id: "spiderman3-beyond-into-the-spiderverse",
     title: "Spider-Man 3 Proximamente[2027]: Beyond into the spiderverse",
     year: 2027,
-    duration: "2h 20min 05s",
+    duration: "2h 20m",
     rating: "PG",
     genres: ["Animación", "Acción", "Aventura", "Superhéroes"],
     description: "[Próximamente]",
     image: "images/beyond-the-spiderverse.jpg",
-    post: "posters/spiderman3-beyond-into-the-spiderverse.webp",
+    post: "posters/spiderman3-beyond-into-the-spiderverse_2.webp",
     trailerUrl: "",
+    keywords: [
+    "miles morales",
+    "Spiderman Negro",
+    "spider-man"
+    ],
     movie: "aun-no"
   },
   {
@@ -59,22 +75,25 @@ const MOVIES = [
   },
   {
     id: "interstellar",
-    title: "Interestelar",
+    title: "Interestelar - Película Completa En Español Latino 1080P(1080P_HD)",
     year: 2014,
-    duration: "2h 49min",
+    duration: "2h 49m",
     rating: "PG-13",
     genres: ["Ciencia ficción", "Drama", "Aventura"],
     description:  "Un grupo de astronautas viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad mientras la Tierra agoniza.",
-    trailerUrl: "trailers/interestellar-trailer-2.mp4",
+    trailerUrl: [
+      "trailers/interestellar-trailer-2.mp4",
+      "trailers/interestellar.mp4"
+    ],
     image: "images/interestellar.webp",
     post: "posters/interstellar.webp",
-    movie: "https://drive.google.com/file/d/1cVVPgzsRjlombZxDsP2YWa9F9cHs0xa7/preview"
+    movie: "https://drive.google.com/file/d/1iESvmJew9Qftd_5iLozVhRFIK-TXfzY6/preview"
   },
   {
     id: "karate-kid-1984",
     title: "Karate Kid (1984)",
     year: 1984,
-    duration: "2h 6min",
+    duration: "2h 6m",
     rating: "PG",
     genres: ["Drama", "Deportes", "Inspiradora"],
     description:
@@ -88,7 +107,7 @@ const MOVIES = [
     id: "karate-kid-part-2",
     title: "Karate Kid 2: La Historia Continúa (1986) | Próximamente",
     year: 1986,
-    duration: "2h ",
+    duration: "2h",
     rating: "PG",
     genres: ["Drama", "Deportes", "Inspiradora"],
     description:"",
@@ -144,7 +163,7 @@ const MOVIES = [
     title: "Karate Kid Leyendas",
     year: 2025,
     duration: "1h 34min",
-    rating: "PG",
+    rating: "A",
     genres: ["Infantil","Acción"],
     description:"Tras mudarse a Nueva York, el prodigio del kung fu Li Fong atrae una atención no deseada y se embarca en un viaje para participar en la competición de karate definitiva. Li fusiona sus estilos únicos para prepararse para un épico enfrentamiento.",
     trailerUrl: "trailers/karate-kid-legends.mp4",
@@ -168,7 +187,7 @@ const MOVIES = [
   },
   {
     id: "la-leyenda-de-la-llorona",
-    title: "La Leyenda de la Llorona",
+    title: "La Leyenda de la Llorona | Próximamente",
     year: 2011,
     duration: "1h ",
     rating: "A",
@@ -182,7 +201,7 @@ const MOVIES = [
   },
   {
     id: "la-leyenda-de-las-momias",
-    title: "La Leyenda de las Momias",
+    title: "La Leyenda de las Momias | Próximamente",
     year: 2014,
     duration: "1h ",
     rating: "A",
@@ -196,7 +215,7 @@ const MOVIES = [
   },
   {
     id: "la-leyenda-del-chupacabras",
-    title: "La Leyenda del ChupaCabras",
+    title: "La Leyenda del ChupaCabras | Próximamente",
     year: 2016,
     duration: "1h ",
     rating: "A",
@@ -210,12 +229,15 @@ const MOVIES = [
   },
   {
     id: "la-leyenda-del-charro-negro",
-    title: "La Leyenda del Charro Negro",
+    title: "La Leyenda del Charro Negro | Próximamente",
     year: 2018,
     duration: "1h ",
     rating: "A",
     genres: ["Animación", "Fantasía", "Aventura"],
     description: "",
+    keywords:[
+      "la venganza del Charro Negro"
+    ],
     trailerUrl: "trailers/",
     image: image,
     post: "posters/la-leyenda-del-charro-negro.webp",
@@ -224,7 +246,7 @@ const MOVIES = [
   },
   {
     id: "las-leyendas_el-origen",
-    title: "La Leyendas - El Origen",
+    title: "La Leyendas - El Origen | Próximamente",
     year: 2018,
     duration: "1h ",
     rating: "A",
@@ -251,12 +273,15 @@ const MOVIES = [
   },
   {
     id: "la-venganza-del-charro-negro",
-    title: "La Venganza del Charro Negro",
+    title: "La Venganza del Charro Negro | Próximamente",
     year: 2018,
     duration: "1h ",
     rating: "A",
     genres: ["Animación", "Fantasía", "Aventura"],
     description: "",
+    keywords:[
+      "la Leyenda del Charro Negro"
+    ],
     trailerUrl: "trailers/",
     image: image,
     post: "posters/la-venganza-del-charro-negro.jpg",
@@ -302,7 +327,7 @@ const MOVIES = [
     trailerUrl: "trailers/venom-3.mp4",
     image: "images/venom-the-last-dance.webp",
     post: "posters/venom-the-last-dance.webp",
-    movie: "https://drive.google.com/file/d/1-I98WaJ_C622i2YMeBFjcEn43808KgmR/preview"
+    movie: "https://drive.google.com/file/d/1EzlGowXWGeeclR-BkFD89-dgqsiFJDd1/preview"
   },
   {
     id: "clockstoppers",
@@ -312,6 +337,10 @@ const MOVIES = [
     rating: "PG-13",
     genres: ["Suspenso", "Drama", "Ciencia ficción"],
     description: "Un adolescente y su amigo deben salvar a su padre de un hombre que ha pedido la construcción de dispositivo de tiempo.",
+    keywords:[
+      "clock",
+      "clockstoppers"
+    ],
     trailerUrl: "_i5endV/preview",
     image: "images/clockstoppers.webp",
     post: "https://m.media-amazon.com/images/S/pv-target-images/498665c87a32081ff493eb39995ff60e6c42705eb9c3fc54fbca741099a7f2bd.jpg",
@@ -326,6 +355,16 @@ const MOVIES = [
     genres: ["Animación", "Aventura"],
     description: "Buzz Lightyear se embarca en una aventura intergaláctica con un grupo de reclutas ambiciosos y su compañero robot. Los amigos tendrán que aprender a trabajar juntos para escapar del malvado Zurg y su ejército de robots.",
     trailerUrl: "trailers/lightyear.mp4",
+    keywords: [
+    "toy story",
+    "toystory",
+    "buzz",
+    "buzz lightyear",
+    "buzzlightyear",
+    "woody",
+    "pixar",
+    "lighyear"
+    ],
     image: "images/lightyear.webp",
     post: "https://cdn.bolivia.com/sdi/2022/07/21/lightyear-fecha-estreno-chris-evans-disney-plus-1050224.jpg",
     movie: "https://drive.google.com/file/d/1m5gLKdgBV2loj5qCDIgLakOnUS7SN5T4/preview"
@@ -422,7 +461,7 @@ const MOVIES = [
   },
   {
     id: "avatar3-fireandash",
-    title: "Avatar 3 Próximamente (2026) - Fuego y Cenizas",
+    title: "Avatar 3 - Fuego y Cenizas",
     year: 2025,
     duration: "3h 12min",
     rating: "PG-13",
@@ -431,8 +470,8 @@ const MOVIES = [
     trailerUrl: "trailers/avatar3-fireandash.mp4",
     image: "images/avatar3-fireandash.webp",
     post: "posters/avatar3-fireandash.webp",
-    movie: "Próximamente",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1U2qmeyD680pgJMWn1vVY3pIUu-GjHWgV/preview",
+    estreno: "maraton"
   },
   {
     id: "avatar4-the-tulkun-rider",
@@ -503,7 +542,7 @@ const MOVIES = [
   },
   {
     id: "kpop-demon-hunters",
-    title: "Las Guerreras K-Pop",
+    title: "Las Guerreras K-Pop - Kpop Demon Hunters",
     year: 2025,
     duration: "1h 36min",
     rating: "PG-13",
@@ -581,7 +620,7 @@ const MOVIES = [
   },
   {
     id: "miraculous-world5",
-    title: "Muy Proximamente (2026): Miraculous World Tokio: Fuerza Estelar",
+    title: "Miraculous World Tokio: Fuerza Estelar",
     year: 2025,
     duration: "52min",
     rating: "TV-G",
@@ -591,7 +630,7 @@ const MOVIES = [
     image: "images/miraculous-world-5.webp",
     post : "posters/miraculous-tokio.jpg",
     movie: "aun no",
-    estreno: "Próximamente"
+    estreno: "https://drive.google.com/file/d/1e9r7j8CkkhBpx0EPWwxoIshq3ZklTO06/preview"
   },
   {
     id: "miraculous-awakening",
@@ -859,7 +898,7 @@ const MOVIES = [
   },
   {
     id: "Deep-Sea-Mutant-Snake",
-    title: "Anaconda El Despertar: Próximamente",
+    title: "Anaconda El Despertar",
     year: 2016,
     duration: "1h 37min",
     rating: "PG-13",
@@ -868,8 +907,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "images/Deep-Sea-Mutant-Snake.webp",
     post: "posters/Deep-Sea-Mutant-Snake.webp",
-    movie: "aun no",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1-g5oqm5rNMhNexPMfe5REEzktyEgnDrM/preview"
   },
   {
     id: "oni-goroshi",
@@ -931,7 +969,11 @@ const MOVIES = [
     rating: "B-15",
     genres: ["Terror","Ciencia Ficción"],
     description: "Años atrás, las plegarias de una pareja son respondidas cuando un objeto llega a la Tierra transportando una forma de vida que parece ser un bebé, el cúal adoptaron, pero ahora notan que se está volviendo malvado… y tiene superpoderes que comienza a usar sus poderes de forma siniestra...",
-    trailerUrl: sampleTrailer,
+    trailerUrl: "trailers/brightburn.mp4",
+    keywords:[
+    "bright burn",
+    "brightburn"
+    ],
     image: "images/bright-burn.webp",
     post: "posters/bright-burn.webp",
     movie: "https://drive.google.com/file/d/1-7nmin65M_jCfI6gOuoc_P113sbaMr-K/preview"
@@ -947,7 +989,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "https://m.media-amazon.com/images/S/pv-target-images/030f9ae65cadc9afc0e3c51ed35d2ddeb814f213d7a87fc5aa4445738ebb32b9.jpg",
     post: "posters/shrek.webp",
-    movie: "https://drive.google.com/file/d/1F__HmYqKuxrvZHAFu2bwZxi1AyI2mk1p/view?usp=sharing"
+    movie: "https://drive.google.com/file/d/1F__HmYqKuxrvZHAFu2bwZxi1AyI2mk1p/preview"
   },
   {
     id: "shrek-2",
@@ -1003,7 +1045,7 @@ const MOVIES = [
   },
   {
     id: "puss-in-boots2:the-last-wish",
-    title: "El Gato con Botas 2: El Último Deseo",
+    title: "El Gato con Botas 2: El Último Deseo | Próximamente",
     year: 2022,
     duration: "",
     rating: "PG-13",
@@ -1012,7 +1054,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "images/puss-in-boots2_the-last-wish.webp",
     post: "posters/puss-in-boots2_the-last-wish.webp",
-    movie: "https://drive.google.com/file/d/1LpqXYYV4c38oSWcNnZ8kQU-4zPVyKLLU/preview",
+    movie: "",
     saga: "puss in boots"
   },
   {
@@ -1021,9 +1063,9 @@ const MOVIES = [
     year: 2019,
     duration: "1h 50m",
     rating: "PG-13",
-    genres: ["Acción", "Crimen"],
+    genres: ["Acción", "Crimen", "Suspenso"],
     description:"Un despiadado jefe de una organización criminal sobrevive a un ataque por parte de un asesino en serie. Para vengarse y capturar al criminal, forma una inusual alianza con un detective de policía.",
-    trailerUrl: sampleTrailer,
+    trailerUrl: "trailers/mafioso-policia-diablo.mp4",
     image: "images/The_Gangster_The_Cop_The_Devil.jpg",
     post: "posters/The_Gangster_The_Cop_The_Devil.webp",
     movie: "https://drive.google.com/file/d/1uGJlaD3Fo3nXcufUrIK_Ntym-H9EiUnC/preview"
@@ -1048,7 +1090,7 @@ const MOVIES = [
     duration: "2h 6m",
     rating: "PG-13",
     genres: ["Acción","Ciencia ficción"],
-    description:"",
+    description:"ony Stark, un multimillonario fabricante de armas, quien tras ser secuestrado en Afganistán y gravemente herido, utiliza su ingenio para construir una armadura de alta tecnología y escapar. Al volver, decide cerrar su división de armas, perfeccionar la armadura y usarla para combatir el crimen, enfrentándose a la corrupción interna de su propia empresa. ",
     trailerUrl: sampleTrailer,
     image: "images/ironman.webp",
     post: "posters/ironman.webp",
@@ -1056,7 +1098,7 @@ const MOVIES = [
   },
   {
     id: "ironman-2",
-    title: "Ironman 2",
+    title: "Ironman 2 | Próximamente",
     year: 2008,
     duration: "2h 6m",
     rating: "PG-13",
@@ -1070,7 +1112,7 @@ const MOVIES = [
   },
   {
     id: "ironman-3",
-    title: "Ironman 3",
+    title: "Ironman 3 | Próximamente",
     year: 2008,
     duration: "2h 6m",
     rating: "PG-13",
@@ -1097,7 +1139,7 @@ const MOVIES = [
   },
   {
     id: "captain-america2",
-    title: "Capitan America 2 - El Soldado del Invierno: Próximamente",
+    title: "Capitan America 2 - El Soldado del Invierno",
     year: 2016,
     duration: "1h 37min",
     rating: "PG-13",
@@ -1132,11 +1174,11 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "images/toy-story.webp",
     post: "posters/toy-story.webp",
-    movie: "https://drive.google.com/file/d/1-7nmin65M_jCfI6gOuoc_P113sbaMr-K/preview"
+    movie: "https://drive.google.com/file/d/1uIxX0_HB9OZ0uNDxIaAcyQJeymY65MHj/preview"
   },
   {
     id: "toy-story-2",
-    title: "Toy Story 2: Próximamente",
+    title: "Toy Story 2",
     year: 1999,
     duration: "1h 37min",
     rating: "PG-13",
@@ -1145,8 +1187,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "https://m.media-amazon.com/images/S/pv-target-images/b14b33a4a541520ab9d9d217678375991e5adc5e400dfcd7ff4bde8966669863.jpg",
     post: "posters/toy-story-2.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1dhMaqKuJinz85Zx0-GSuheIFWgSbOQ-d/preview"
   },
   {
     id: "toy-story-3",
@@ -1176,7 +1217,7 @@ const MOVIES = [
   },
   {
     id: "toy-story-5",
-    title: "Toy Story 5: Próximamente",
+    title: "Toy Story 5 | No Disponible",
     year: 2026,
     duration: "1h 37min",
     rating: "PG-13",
@@ -1185,8 +1226,8 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "https://lumiere-a.akamaihd.net/v1/images/toy_story_c00b8d79.jpeg?region=0,0,1080,1350",
     post: "posters/toy-story-5.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1dpCvmTc6mRO38j9leJkY1s4Z6d-Pf5b4/preview",
+    estreno:"maraton"
   },
   {
     id: "guardians-of-the-galaxy",
@@ -1199,7 +1240,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "https://m.media-amazon.com/images/M/MV5BYWI0NTNlN2MtMWRjNy00M2QwLWFlZTgtZTlkMTZiYTU2NTk1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     post: "posters/guardians-of-the-galaxy.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
+    movie: "",
     estreno: "Próximamente"
   },
   {
@@ -1226,7 +1267,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "https://lumiere-a.akamaihd.net/v1/images/lat_2ae5e247.jpeg",
     post: "posters/guardians-of-the-galaxy-3.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
+    movie: "",
     estreno: "Próximamente"
   },
   {
@@ -1259,11 +1300,14 @@ const MOVIES = [
     id: "the-last-airbender",
     title: "El Ultimo Maestro del Aire",
     year: 2010,
-    duration: "1h 58m",
-    rating: "B",
+    duration: "1h 43m",
+    rating: "A",
     calidad: "360p",
-    genres: ["Acción","Aventura"],
-    description:"",
+    genres: ["Acción","Aventura","Infantil"],
+    description:"Las cuatro naciones de Aire, Agua, Tierra y Fuego viven en armonía hasta que la Nación Fuego declara la guerra. Un siglo después, todavía no se avizora el final de la destrucción, y un Avatar llamado Aang descubre que él tiene el poder para controlar a los cuatro elementos. Él une fuerzas con Katara, una Maestra Agua, y su hermano, Sokka, para restaurar el equilibrio y armonía a su mundo.",
+    keywords: [
+      "avatar"
+    ],
     trailerUrl: "trailers/",
     image: "images/the_last_airbender.webp",
     post: "posters/the_last_airbender.webp",
@@ -1271,59 +1315,79 @@ const MOVIES = [
   },
   {
     id: "kung-fu-panda",
-    title: "Kung fu Panda: Próximamente",
+    title: "Kung fu Panda",
     year: 2008,
-    duration: "1h 37min",
-    rating: "PG-13",
+    duration: "1h 32min",
+    rating: "A",
     genres: ["Acción", "Aventura","Comedia","Animación"],
-    description:"Cuando Dory, la olvidadiza pez cirujano, recuerda que tiene una familia que podría estar buscándola, va en una aventura con Marlin y Nemo para encontrarla con ayuda de Hank, un pulpo gruñón, Bailey, una beluga convencida de que sus sonar biológico anda mal, y Destiny, una tiburón ballena miope.",
+    description:"Un panda llamado Po fanático del Kung-fu es elegido para cumplir una antigua profecía: debe convertirse en el Guerrero Dragón y defender a su gente de un poderoso enemigo.",
     trailerUrl: sampleTrailer,
+    keywords: [
+    "tigresa",
+    "panda",
+    "shifu",
+    "cinco furiosos"
+    ],
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTND_aT98Q9K37HgTKJwBqZZVCPQGrMTMV44w&s",
     post:"posters/kung-fu-panda.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1WygWaW2Np--CT8VvqQ1BzQaP1IQyYC2X/preview"
   },
   {
     id: "kung-fu-panda-2",
-    title: "Kunfu Panda 2: Próximamente",
+    title: "Kung fu Panda 2",
     year: 2011,
-    duration: "1h 37min",
-    rating: "PG-13",
+    duration: "1h 35min",
+    rating: "AA",
     genres: ["Acción", "Aventura","Comedia","Animación"],
-    description:"Cuando Dory, la olvidadiza pez cirujano, recuerda que tiene una familia que podría estar buscándola, va en una aventura con Marlin y Nemo para encontrarla con ayuda de Hank, un pulpo gruñón, Bailey, una beluga convencida de que sus sonar biológico anda mal, y Destiny, una tiburón ballena miope.",
+    description:"Po debe descubrir los secretos de su pasado con el fin de vencer a un formidable villano que planea acabar con el kung-fu y conquistar China.",
     trailerUrl: sampleTrailer,
+    keywords: [
+    "tigresa",
+    "panda",
+    "shifu",
+    "cinco furiosos"
+    ],
     image: "https://es.web.img3.acsta.net/medias/nmedia/18/82/36/56/19734959.jpg",
     post: "posters/kung-fu-panda-2.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1o78SVgTFPM9qwNXA0rM5CLONGWbG8qPP/preview"
   },
   {
     id: "kung-fu-panda-3",
-    title: "Kung fu Panda 3: Próximamente",
+    title: "Kung fu Panda 3",
     year: 2016,
-    duration: "1h 37min",
-    rating: "PG-13",
+    duration: "1h 35min",
+    rating: "AA",
     genres: ["Acción", "Aventura","Comedia","Animación"],
-    description:"Cuando Dory, la olvidadiza pez cirujano, recuerda que tiene una familia que podría estar buscándola, va en una aventura con Marlin y Nemo para encontrarla con ayuda de Hank, un pulpo gruñón, Bailey, una beluga convencida de que sus sonar biológico anda mal, y Destiny, una tiburón ballena miope.",
+    description:"En esta tercera aventura panda, Po deberá enfrentar dos desafíos épicos: uno, de origen sobrenatural, y el otro, muy cerca de su hogar, con la aparición de quien dice ser su padre biológico.",
     trailerUrl: sampleTrailer,
+    keywords: [
+    "tigresa",
+    "panda",
+    "shifu",
+    "cinco furiosos"
+    ],
     image: "https://zoomf7.net/wp-content/uploads/2016/03/24qz9huzy8k3cdo4hrwkmztt7gh.jpg",
     post:"posters/kung-fu-panda-3.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1ob5WilVSS6O94euoJ1imPykFNPSe904b/preview"
   },
   {
     id: "kung-fu-panda-4",
-    title: "Kung fu Panda 4: Próximamente",
+    title: "Kung fu Panda 4 | No Disponible",
     year: 2024,
     duration: "1h 37min",
     rating: "PG-13",
     genres: ["Acción", "Aventura","Comedia","Animación"],
     description:"Cuando Dory, la olvidadiza pez cirujano, recuerda que tiene una familia que podría estar buscándola, va en una aventura con Marlin y Nemo para encontrarla con ayuda de Hank, un pulpo gruñón, Bailey, una beluga convencida de que sus sonar biológico anda mal, y Destiny, una tiburón ballena miope.",
     trailerUrl: sampleTrailer,
+    keywords: [
+    "tigresa",
+    "panda",
+    "shifu",
+    "cinco furiosos"
+    ],
     image: "https://m.media-amazon.com/images/S/pv-target-images/1b2855d75a12c03f471c8fa132bb2bae77aeaadd4e8fbf76fd879378424133f8.jpg",
     post: "posters/kung-fu-panda-4.webp",
-    movie: "https://drive.google.com/file/d/1x5il-6bRAx6IGrwWnZlNrNwbc-GW16WK/preview",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1p4-zPbZV2bEodJs2uHaaPi-dZ49xTYlh/preview",
   },
   {
     id: "robocop-2014",
@@ -1408,8 +1472,8 @@ const MOVIES = [
     movie: "https://drive.google.com/file/d/1kslY9Cn_36FdWj5ken5k_zJIUoshuxIA/preview"
   },
   {
-    id: "inside-out2",
-    title: "Intensamente 2",
+    id: "inside-out2-720",
+    title: "Intensamente 2 - 720",
     year: 2024,
     duration: "1h 36m",
     rating: "PG-13",
@@ -1419,7 +1483,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "images/inside-out2.webp",
     post: "posters/inside-out2.webp",
-    movie: "https://drive.google.com/file/d/19t0x3ixt8Xbf9ZV9dqhqdGWZevUsnt-K/preview"
+    movie: "https://drive.google.com/file/d/1be-AUboq2_1vzBWt41QBXdoW0YWb_ljn/preview"
   },
   {
     id: "thor",
@@ -1523,7 +1587,7 @@ const MOVIES = [
 },
   {
     id: "the-croods2-a-new-age",
-    title: "Los Croods 2",
+    title: "Los Croods 2 | Próximamente",
     year: 2020,
     duration: "1h ",
     rating: "PG-13",
@@ -1533,7 +1597,7 @@ const MOVIES = [
     trailerUrl: sampleTrailer,
     image: "images/the-croods2-a-new-age.webp",
     post: "posters/the-croods2-a-new-age.webp",
-    movie: "https://drive.google.com/file/d/1GDj_YxfaBTa_unp8qSydMOsSk-JeQHpB/preview"
+    movie: ""
 },
   {
     id: "wonder-woman",
@@ -1551,7 +1615,7 @@ const MOVIES = [
 },
   {
     id: "wonder-woman-84",
-    title: "La Mujer Maravilla 1984",
+    title: "La Mujer Maravilla 1984 | Próximamente",
     year: 2002,
     duration: "1h ",
     rating: "PG-13",
@@ -1579,8 +1643,8 @@ const MOVIES = [
 },
   {
     id: "the-super-mario-galaxy-movie",
-    title: "Super Mario Bros Galaxy | Próximamente",
-    year: 2028,
+    title: "Super Mario Bros Galaxy",
+    year: 2026,
     duration: "1h 32m ",
     rating: "PG-13",
     calidad: "360p",
@@ -1589,7 +1653,8 @@ const MOVIES = [
     trailerUrl: "trailers/Super-Mario-Galaxy.mp4",
     image: "images/the-super-mario-galaxy-movie.webp",
     post: "posters/the-super-mario-galaxy-movie.webp",
-    movie: "https://drive.google.com/file/d/1tPHwylgsP2hoEYEJdMs_SBTLZDlKePq0/preview"
+    movie: "https://drive.google.com/file/d/1ilOu2qzGS9DavCdZQ-yWnXMqnBjsxMlt/preview",
+    estreno: "maraton"
 },
   {
     id: "captain-marvel",
@@ -1663,7 +1728,7 @@ const MOVIES = [
 },
 {
     id: "free-guy",
-    title: "Free Guy : Tómando el Control | Próximamente",
+    title: "Free Guy : Tómando el Control",
     year: 2006,
     duration: "1h 48m",
     rating: "B",
@@ -1673,8 +1738,7 @@ const MOVIES = [
     trailerUrl: "trailers/",
     image: "images/free-guy.webp",
     post: "posters/free-guy.webp",
-    movie: "",
-    estreno:"Próximamente"
+    movie: "https://drive.google.com/file/d/1w8r-K33s2Go-82ZagwgoVjkF-JPyA7kP/preview" 
 },
 {
     id: "zootopia",
@@ -1734,7 +1798,7 @@ const MOVIES = [
 },
 {
     id: "transporter",
-    title: "El Transportador",
+    title: "El Transportador | Próximamente",
     year: 2008,
     duration: "1h 44m",
     rating: "B-15",
@@ -1743,12 +1807,12 @@ const MOVIES = [
     description:"F",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/transporter.webp",
+    post: "posters/the-transporter.webp",
     movie: ""
 },
 {
     id: "transporter-2",
-    title: "El Transportador 2",
+    title: "El Transportador 2 | Próximamente",
     year: 2008,
     duration: "1h 44m",
     rating: "B-15",
@@ -1757,7 +1821,7 @@ const MOVIES = [
     description:"F",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/transporter-2.webp",
+    post: "posters/the-transporter-2.webp",
     movie: ""
 },
 {
@@ -1820,27 +1884,28 @@ const MOVIES = [
 },
 {
     id: "demon-slayer-kimetsu-no-yaiba-infinity-castle",
-    title: "Demon Slayer: El Castillo Infinito",
-    year: 2000,
-    duration: "1h 58m",
+    title: "Kimetsu No Yaiba - Demon Slayer: El Castillo Infinito",
+    year: 2025,
+    duration: "2h 35m",
     rating: "B",
-    calidad: "360p",
+    calidad: "720p",
     genres: ["Acción","Aventura","Anime"],
-    description:"",
+    description:"Tanjiro Kamado sigue luchando junto al Cuerpo de Exterminio de Demonios y los Pilares para derrotar a Muzan Kibutsuji y devolver a Nezuko su humanidad. Durante el Entrenamiento de los Pilares, Muzan irrumpe en la Mansión Ubuyashiki y arrastra a todos al Castillo Infinito, donde comienza la batalla final entre los cazadores de demonios y los demonios.",
     trailerUrl: "trailers/",
     image: "images/demon-slayer-kimetsu-no-yaiba-infinity-castle.webp",
     post: "posters/demon-slayer-kimetsu-no-yaiba-infinity-castle.webp",
-    movie: "https://drive.google.com/file/d/1XH7FFhRD4hjz_Hf5LATYZ0Ri9vmLu7u1/preview"
+    movie: "https://drive.google.com/file/d/1G5K2YNW9a_I165aXURNMnFs692LRegGD/preview",
+    estreno:"maraton"
 },
 {
     id: "hotaru-no-mori-e",
-    title: "En el bosque de la luz de las luciérnagas",
-    year: 2000,
-    duration: "1h 58m",
-    rating: "B",
+    title: "Hotaru No Mori E: En el bosque de la luz de las luciérnagas - Castellano 🇪🇸",
+    year: 2011,
+    duration: "45m",
+    rating: "Apto para todo público.",
     calidad: "360p",
-    genres: ["Acción","Aventura","Anime"],
-    description:"",
+    genres: ["Romance","Drama","Anime"],
+    description:" una película de anime de 45 minutos centrada en la tierna pero trágica historia de amor y amistad entre Hotaru, una niña humana, y Gin, un joven espíritu enmascarado que habita en un bosque encantado. La trama sigue cómo su vínculo crece cada verano, enfrentando la barrera de que Gin desaparecerá si es tocado por un humano.",
     trailerUrl: "trailers/",
     image: "images/hotaru-no-mori-e.webp",
     post: "posters/hotaru-no-mori-e.webp",
@@ -1871,7 +1936,7 @@ const MOVIES = [
     description:"",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/the-king-lion_live-action.webp",
+    post: "posters/the-king-lion-live-action.webp",
     movie: ""
 },
 {
@@ -1918,7 +1983,7 @@ const MOVIES = [
 },
 {
     id: "rampage",
-    title: "Rampage: Devastatión",
+    title: "Rampage: Devastación",
     year: 2018,
     duration: "1h ",
     rating: "B",
@@ -1959,10 +2024,10 @@ const MOVIES = [
     movie: "https://drive.google.com/file/d/1zjbTZeN-QK0j1rTOssyAqmAdryejPp3E/preview"
 },
 {
-    id: "pistolero-desperado",
-    title: "Pistolero (Desperado)",
+    id: "pistolero-desperado-castellano-720",
+    title: "Pistolero (Desperado) | Español Castellano 🇪🇸 | 720p",
     year: 1995,
-    duration: "1h 44m",
+    duration: "1h 44m 33s",
     rating: "B-15",
     calidad: "360p",
     genres: ["Acción","Wéstern"],
@@ -1971,6 +2036,34 @@ const MOVIES = [
     image: "images/desperado.webp",
     post: "posters/desperado.webp",
     movie: "https://drive.google.com/file/d/1EkxM67tdGXVt8i1e2ZJn2PrOuXwQB83L/preview"
+},
+{
+    id: "pistolero-desperado-esp-latino",
+    title: "Pistolero (Desperado) | Español Latino 🇲🇽",
+    year: 1995,
+    duration: "1h 44m 33s",
+    rating: "B-15",
+    calidad: "360p",
+    genres: ["Acción","Wéstern"],
+    description:"Como todo hombre que lleva un arma, el Mariachi tienen problemas. Ya no es aquel joven inocente que acabó haciéndose pistolero por culpa de las circunstancias. Ahora se ha convertido en un auténtico hombre de acción, que esconde cualquier tipo de pistolas en el viejo estuche de su guitarra.",
+    trailerUrl: "trailers/",
+    image: "images/desperado.webp",
+    post: "posters/desperado.webp",
+    movie: "https://drive.google.com/file/d/1BdctMj7tOLCiFmjyTmhnvMLC4zzuSVnU/preview"
+},
+{
+    id: "el-tiempo-contigo",
+    title: "El Tiempo Contigo",
+    year: 2019,
+    duration: "1h 54m",
+    rating: "B",
+    calidad: "360p",
+    genres: ["Romance","Anime","Fantasía"],
+    description:"Cuando Hodaka Morishima,un adolescente se escapa de su casa en una isla para irse a Tokio y entabla una amistad con Hina Amano, quien es una chica huérfana que vive con su hermano menor. Hina tiene el poder mágico de hacer que salga el sol mediante plegarias y juntos forman un negocio para detener la lluvia en un Tokio gris. El problema es que el poder de Hina tiene un costo muy alto. Ella debe sacrificarse como la 'chica del sol'. Hodaka se niega a perderla y sube al cielo para rescatarla. Él elige el amor por encima del buen clima de la ciudadque parece ser capaz de manipular el clima.",
+    trailerUrl: "trailers/",
+    image: "images/el-tiempo-contigo.webp",
+    post: "posters/el-tiempo-contigo.webp",
+    movie: "https://drive.google.com/file/d/17-jwn6MaaXOzYeBM_jjMGBzSk4xcN2ih/preview"
 },
 {
     id: "movie-4.1",
@@ -2064,7 +2157,7 @@ const MOVIES = [
 },
 {
     id: "movie-8",
-    title: "Proximamente | Avengers: Era de Ultrón",
+    title: "Los Vengadores - Avengers: Era de Ultrón",
     year: 2014,
     duration: "1h ",
     rating: "B",
@@ -2074,12 +2167,12 @@ const MOVIES = [
     trailerUrl: "trailers/",
     image: image,
     post: "posters/avengers-age-of-ultron.webp",
-    movie: "",
+    movie: "https://drive.google.com/file/d/1vaW01zBNUZd7bCZiKgjXetSSdeBwGMfH/preview",
     estreno: "Próximamente"
 },
 {
     id: "movie-9",
-    title: "Proximamente | Avengers",
+    title: "Los Vengadores - Avengers",
     year: 2014,
     duration: "1h ",
     rating: "B",
@@ -2089,9 +2182,26 @@ const MOVIES = [
     trailerUrl: "trailers/",
     image: image,
     post: "posters/avengers.webp",
-    movie: "",
-    estreno: "Próximamente",
-    PT:"https://drive.google.com/file/d/1wsVGR8kAjk5zvTaEgm1i8d6KYsxTU4as/preview"
+    movie: "https://drive.google.com/file/d/1Jor72y4Oqn1Hj_Mdd7qC3LSVPdHeSdtr/preview",
+    estreno: "Próximamente"
+},
+{
+    id: "os-vingadores",
+    title: "Os Vingadores - Português 🇵🇹 - Avengers",
+    year: 2014,
+    duration: "1h ",
+    rating: "B",
+    calidad: "360p",
+    genres: ["..."],
+    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters-pt/os-vingadores.webp",
+    movie:"https://drive.google.com/file/d/1wsVGR8kAjk5zvTaEgm1i8d6KYsxTU4as/preview",
+    canal: {
+      imagen: "GeekDriveBR4.png",
+      nombre: "GeekDriveBR4"
+    }
 },
 {
     id: "movie-10",
@@ -2169,34 +2279,32 @@ const MOVIES = [
     estreno: "Próximamente"
 },
 {
-    id: "movie-14",
-    title: "Proximamente | Batman Azteca",
+    id: "aztec-batman_clash-of-empires",
+    title: "Batman Azteca: Choque de Imperios",
     year: 2025,
-    duration: "1h ",
+    duration: "1h 29m",
     rating: "B",
-    calidad: "360p",
-    genres: ["..."],
-    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    calidad: "720p",
+    genres: ["Acción","Aventura","Animación"],
+    description:"Yohualli Coatl vive una tragedia cuando su padre es asesinado por españoles. Yohualli escapa a Tenochtitlán para advertir a Moctezuma. En el templo de Tzinacan, el dios murciélago, Yohualli se entrena con su mentor, para vengar la muerte de su padre.",
     trailerUrl: "trailers/",
     image: image,
     post: "posters/batman-azteca.webp",
-    movie: "",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/16LnZFr5E2OaH57lu9zIDo9Kl8NXP8I7N/preview"
 },
 {
-    id: "movie-15",
-    title: "Proximamente | Alerta Roja",
+    id: "red-notice",
+    title: "Alerta Roja",
     year: 2021,
-    duration: "1h ",
-    rating: "B",
-    calidad: "360p",
-    genres: ["..."],
-    description: "No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    duration: "1h 58m",
+    rating: "B-15",
+    calidad: "1080p",
+    genres: ["Acción","Comedia"],
+    description: "John Hartley, agente de la Interpol, no tendrá otro remedio que aliarse con el ladrón de arte más célebre de todos los tiempos, Nolan Booth, para capturar a la ladrona de arte más buscada del presente: la seductora y peligrosa Sarah Black.",
     trailerUrl: "trailers/",
     image: image,
     post: "posters/red-notice.webp",
-    movie: "",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1h0LNCrTDg0zjK48iBTMzsoWlo-7rXyVW/preview"
 },
 {
     id: "movie-16",
@@ -2244,9 +2352,9 @@ const MOVIES = [
     estreno: "Próximamente"
 },
 {
-    id: "movie-19",
+    id: "leo-2023",
     title: "Proximamente | Leo",
-    year: 2014,
+    year: 2023,
     duration: "1h ",
     rating: "B",
     calidad: "360p",
@@ -2254,7 +2362,7 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/leo-2023.webp",
     movie: "",
     estreno: "Próximamente"
 },
@@ -2290,7 +2398,7 @@ const MOVIES = [
 },
 {
     id: "movie-21.1",
-    title: "Proximamente | Los Increibles 2",
+    title: "Proximamente | Los Increibles 3",
     year: 2014,
     duration: "1h ",
     rating: "B",
@@ -2364,8 +2472,8 @@ const MOVIES = [
     estreno: "Próximamente"
 },
 {
-    id: "movie-27",
-    title: "Proximamente | La Propuesta",
+    id: "the-proposal",
+    title: "La Propuesta",
     year: 2014,
     duration: "1h ",
     rating: "B",
@@ -2374,9 +2482,9 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/the-proposal.webp",
     movie: "",
-    estreno: "Próximamente"
+    estreno:"maraton"
 },
 {
     id: "movie-28",
@@ -2389,43 +2497,46 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/charlie-and-the-chocolate-factory.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-29",
-    title: "Muy Proximamente | Retorno a Silent Hill | 22 de Enero sólo en cines",
+    id: "return-to-silent-hill",
+    title: "Terror en silent hill: Regreso al Infierno",
     year: 2026,
-    duration: "1h ",
+    duration: "1h 46m",
     rating: "B",
     calidad: "360p",
-    genres: ["..."],
-    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    genres: ["Terror","Misterio"],
+    description:"Una misteriosa carta de Mary, un amor de su pasado, lleva a James a Silent Hill, el lugar donde alguna vez compartieron su vida, pero que ahora está sumido en la oscuridad. Mientras busca a Mary, James enfrenta a criaturas monstruosas y descubre una escalofriante verdad que lo llevará al límite de la cordura.",
     trailerUrl: "trailers/",
     image: image,
     post: "posters/return-to-silent-hill.webp",
-    movie: "",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1-OtNSJoln9dOV8aqJjpNfRmcY4IBRXaW/preview"
 },
 {
-    id: "movie-30",
-    title: "Proximamente | Goat: El Cabrón Que Cambió EL Juego | 12 de Febrero sólo en cines",
+    id: "the-goat-that-changed-the-game",
+    title: "Goat: El Cabrón Que Cambió EL Juego",
     year: 2026,
-    duration: "1h ",
-    rating: "B",
+    duration: "1h 40m",
+    rating: "A",
     calidad: "360p",
-    genres: ["..."],
-    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    genres: ["Deportes","Comedia"],
+    description:"Una pequeña cabra llamada Will Cabrera tiene la oportunidad única de unirse a los profesionales y jugar al roarball, un deporte de alta intensidad y contacto físico total en el que destacan los animales más rápidos y feroces del mundo.",
     trailerUrl: "trailers/",
+    keywords: [
+    "cabra",
+    "La Cabra Que Cambió EL Juego",
+    "Goat"
+    ],
     image: image,
     post: "posters/goat.webp",
-    movie: "",
-    estreno: "Próximamente"
+    movie: "https://drive.google.com/file/d/1p1o6NMaA-tguMzmsuWUijS77LOVWjBTV/preview"
 },
 {
-    id: "movie-31",
-    title: "Proximamente | Peaky Blinders: El Hombre Inmortal | 20 de Marzo sólo en cines",
+    id: "peaky-blinders-the-inmortal-man",
+    title: "Proximamente | Peaky Blinders: El Hombre Inmortal",
     year: 2026,
     duration: "1h ",
     rating: "B",
@@ -2434,28 +2545,32 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/peaky-blinders-the-inmortal-man.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-32",
-    title: "Proximamente | Michael: El Rey del Pop | 24 de Abril sólo en cines",
+    id: "michael",
+    title: "Michael: El Rey del Pop",
     year: 2026,
-    duration: "1h ",
+    duration: "2h 7m",
     rating: "B",
-    calidad: "360p",
-    genres: ["..."],
-    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    calidad: "720p",
+    genres: ["Musical","Drama Musical"],
+    description:"Un retrato fílmico de la vida y el legado de uno de los artistas más influyentes que el mundo ha conocido. La historia de la vida de Michael Jackson más allá de la música, reconstruyendo su camino desde que se descubrió su extraordinario talento como figura central de los Jackson Five hasta que se convirtió en el artista más importante del mundo.",
     trailerUrl: "trailers/",
+    keywords: [
+    "michael jackson",
+    "jackson",
+    "maicol"
+    ],
     image: image,
-    post: "posters/.webp",
-    movie: "",
-    estreno: "Próximamente"
+    post: "posters/michael.webp",
+    movie: "https://drive.google.com/file/d/1jDVBJCskPOH3p3cct7kJX52d3wlRxw16/preview"
 },
 {
-    id: "movie-32-1",
-    title: "Proximamente | El Diablo Viste a la Moda 2 | 1 de Mayo sólo en cines",
+    id: "movie-32-1_the-devil-wears-prada-2",
+    title: "Muy Proximamente | El Diablo Viste a la Moda 2",
     year: 2026,
     duration: "1h ",
     rating: "B",
@@ -2469,7 +2584,7 @@ const MOVIES = [
     estreno: "Próximamente"
 },
 {
-    id: "movie-33",
+    id: "movie-33-the-mandalorian-&-grogu",
     title: "Proximamente | The Mandalorian & Grogu |  21 de Mayo sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2479,42 +2594,41 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/The-Mandalorian-&-Grogu.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-34",
-    title: "Proximamente | Scary Movie  6 | 11 de Junio sólo en cines",
+    id: "scary-movie-6",
+    title: "Scary Movie 6 - Terroríficamente Incorrecta",
     year: 2026,
-    duration: "1h ",
+    duration: "1h 36min",
     rating: "B",
-    calidad: "360p",
-    genres: ["..."],
-    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    calidad: "720p",
+    genres: ["Terror","Comedia"],
+    description:"Un nuevo grupo de víctimas desprevenidas termina atrapado en una serie de situaciones absurdas y cada vez más ridículas, mientras la última entrega de la franquicia de terror-parodia se burla de las películas de terror modernas y de la cultura pop.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
-    movie: "",
-    estreno: "Próximamente"
+    post: "posters/scary-movie-6.png",
+    movie: "https://drive.google.com/file/d/18qUf4wQScqwvKqEhSYG2NZunyPtuRR5u/preview"
 },
 {
-    id: "movie-35",
-    title: "Proximamente | Scream 7 | 26 de Febrero sólo en cines",
+    id: "scream-7",
+    title: "Scream 7",
     year: 2026,
-    duration: "1h ",
-    rating: "B",
+    duration: "1h 54m",
+    rating: "C",
     calidad: "360p",
-    genres: ["..."],
-    description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
+    genres: ["Terror","Misterio","Horror","Misterio","Intigrante"],
+    description:"Ghostface regresa sediento de venganza - y esta vez es personal. Sidney Prescott (Neve Campbell) ha construido una vida tranquila con su familia, pero sus peor temor se hace realidad cuando su hija (Isabel May) se convierte en su próximo objetivo.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
-    movie: "",
-    estreno: "Próximamente"
+    post: "posters/scream-7.webp",
+    movie: "https://drive.google.com/file/d/1_JLTqeafV6v-f0ua7J_wVP-JNBJjF-Af/preview",
+    estreno: "maraton"
 },
 {
-    id: "movie-36",
+    id: "movie-36_supergirl-2026",
     title: "Proximamente | SuperGirl | 25 de Junio sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2524,13 +2638,13 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/supergirl-2026.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-37",
-    title: "Proximamente | Minions 3 | 1 de Julio sólo en cines",
+    id: "minions-&-monsters",
+    title: "Proximamente| Minions y Monstruos | 1 de Julio sólo en cines",
     year: 2026,
     duration: "1h ",
     rating: "B",
@@ -2539,12 +2653,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/minions-&-monsters.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-38",
+    id: "movie-38_Moana_Live-Action",
     title: "Proximamente | Moana | Live Action | 10 de Julio sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2554,13 +2668,13 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/moana-live-action.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-39",
-    title: "Proximamente | Coyote vs. Acme | 27 de Agosto sólo en cines",
+    id: "coyote-vs-acme",
+    title: "Muy Proximamente | Coyote vs. Acme",
     year: 2026,
     duration: "1h ",
     rating: "B",
@@ -2569,12 +2683,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/coyote-vs-acme.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-40",
+    id: "movie-40_the-legend-of-aang_the-last-airbender",
     title: "Proximamente | La Leyenda de Aang: El Último Maestro del Aire | 9 de Octubre sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2583,6 +2697,9 @@ const MOVIES = [
     genres: ["..."],
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
+    keywords: [
+    "Avatar"
+    ],
     image: image,
     post: "posters/the-legend-of-aang_the-last-airbender.webp",
     movie: "",
@@ -2590,7 +2707,7 @@ const MOVIES = [
 },
 {
     id: "movie-41",
-    title: "Proximamente | A Christmas Carol | 13 de Noviembre sólo en cines",
+    title: "Proximamente | Ebenezer: Los Fantasmas de Navidad",
     year: 2026,
     duration: "1h ",
     rating: "B",
@@ -2599,12 +2716,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/ebenezer.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-42",
+    id: "movie-42_the-hunger-games-sunrise-on-the-reaping",
     title: "Proximamente | Los Juegos del Hambre: Amanecer en la Cosecha | 20 de Noviembre sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2614,12 +2731,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/the-hunger-games-sunrise-on-the-reaping.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-43",
+    id: "movie-43_the-chronicles-of-narnia-the-magician_s-nephew",
     title: "Proximamente | Las Crónicas de Narnia: El Sobrino del Mago | 26 de Noviembre sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2629,7 +2746,7 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/the-chronicles-of-narnia-the-magician_s-nephew.webp",
     movie: "",
     estreno: "Próximamente"
 },
@@ -2649,7 +2766,7 @@ const MOVIES = [
     estreno: "Próximamente"
 },
 {
-    id: "movie-45",
+    id: "movie-45_dune-part-3",
     title: "Proximamente | Dune: Parte  III | 18 de Diciembre sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2659,12 +2776,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/dune-part-3.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-46",
+    id: "movie-46_the-angry-birds-movie-3",
     title: "Proximamente | Angry Birds 3 | 23 de Diciembre sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2674,12 +2791,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/the-angry-birds-movie-3.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-47",
+    id: "movie-47_i-play-rocky",
     title: "Proximamente | I Play Rocky",
     year: 2014,
     duration: "1h ",
@@ -2689,7 +2806,7 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/i-play-rocky.webp",
     movie: "",
     estreno: "Próximamente"
 },
@@ -2739,7 +2856,7 @@ const MOVIES = [
     estreno: "Próximamente"
 },
 {
-    id: "movie-51",
+    id: "movie-51-mortal-kombat-2",
     title: "Proximamente | Mortal Kombat II | 8 de mayo sólo en cines",
     year: 2026,
     duration: "1h ",
@@ -2749,12 +2866,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/mortal-kombat-II.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-52",
+    id: "movie-52-raya-y-el-ultimo-dragon",
     title: "Proximamente | Raya y El Último Dragón",
     year: 2024,
     duration: "1h ",
@@ -2764,12 +2881,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/raya-y-el-ultimo-dragon.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-53",
+    id: "movie-53-megalodon",
     title: "Proximamente | Megadolon",
     year: 2012,
     duration: "1h ",
@@ -2779,7 +2896,7 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/megalodon.webp",
     movie: "",
     estreno: "Próximamente"
 },
@@ -2794,12 +2911,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/megalodon2.avif",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-55",
+    id: "movie-55-transfomers-one",
     title: "Proximamente | Transformers One",
     year: 2012,
     duration: "1h ",
@@ -2809,12 +2926,12 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/transformers-one.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
-    id: "movie-56",
+    id: "movie-56-los-pitufos-2025",
     title: "Proximamente | Pitufos",
     year: 2012,
     duration: "1h ",
@@ -2824,13 +2941,13 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/los-pitufos-2025.webp",
     movie: "",
     estreno: "Próximamente"
 },
 {
     id: "movie-57",
-    title: "Proximamente | Scooby-Doo",
+    title: "Proximamente | Scooby!",
     year: 2012,
     duration: "1h ",
     rating: "B",
@@ -2839,9 +2956,165 @@ const MOVIES = [
     description:"No comparta este enlace ahora, este enlace dejará de existir al actualizarse la info de la pelicula.",
     trailerUrl: "trailers/",
     image: image,
-    post: "posters/.webp",
+    post: "posters/scooby.webp",
     movie: "",
     estreno: "Próximamente"
+},
+{
+    id: "chainsaw-man-arco-de-reze-1080",
+    title: "Chainsaw Man  - Arco de Reze - Película completa en Español Latino Cálidad 1080p",
+    year: 2025,
+    duration: "1h 45m",
+    rating: "B",
+    calidad: "1080p",
+    genres: ["Animación","Anime","Terror","Acción"],
+    description:"En medio de una guerra sangrienta entre demonios y cazadores, comienza otra batalla en el corazón de Denji al conocer a una misteriosa chica llamada Reze. Denji se prepara para su batalla más letal.",
+    trailerUrl: "trailers/",
+    keywords: [
+    "chainsawman",
+    "chainsawMan",
+    "chainsaw-man",
+    "denji",
+    "reze"
+    ],
+    image: "images/chainsaw-man-arco-de-reze.webp",
+    post: "posters/chainsaw-man-arco-de-reze.webp",
+    movie: "https://drive.google.com/file/d/1ZExdDZPZ6Dh4eJ7CnT2jaEH4p89Vh5qa/preview"
+},
+{
+    id: "backrooms",
+    title: "Backrooms: Sin Salida",
+    year: 2026,
+    duration: "1h 51m",
+    rating: "B-15",
+    calidad: "480p",
+    genres: ["Ciencia Ficción","Terror"],
+    description:" Clark, un arquitecto frustrado y dueño de una tienda de muebles, descubre una puerta oculta en su sótano que lleva a los Backrooms: una dimensión paralela de espacios amarillos e infinitos donde las leyes del tiempo y la física no aplican.",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters/backrooms.webp",
+    movie: "https://drive.google.com/file/d/144bYfrTbd1Gv-loLy-e0r0GC9DlO8tw-/preview",
+    estreno:"maraton"
+},
+{
+    id: "movie-59",
+    title: "Próximamente | Buscando",
+    year: 2018,
+    duration: "1h 42m",
+    rating: "B-15",
+    calidad: "480p",
+    genres: ["Misterio","Suspenso"],
+    description:"Después de que su hija de 16 años desaparece, un padre desesperado accede a la computadora portátil de la adolescente en busca de pistas para encontrarla.",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters/buscando.webp",
+    movie: "",
+    estreno: "Próximamente"
+},
+{
+    id: "una-voz-silenciosa",
+    title: "Una Voz Silenciosa",
+    year: 2016,
+    duration: "2h 9m",
+    rating: "A",
+    calidad: "480p",
+    genres: ["Romance","Drama","Anime","Animación"],
+    description:"Shôko Nishimiya, una estudiante de primaria sorda, empieza a sentir el bullying de sus nuevos compañeros cuando se cambia de colegio. El peor de todos es Ishida Shôya, quien termina por forzar que Nishimiya se cambie de escuela. Años después, Ishida buscará la redención de sus malas acciones.",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters/a-silent-voice.webp",
+    movie: "https://drive.google.com/file/d/151F3ZBRqkM6gBjw-si4wCj5AffCP83X_/preview"
+},
+{
+    id: "your-name",
+    title: "Your Name ( Kimi no Na Wa ) - Tu Nombre",
+    year: 2016,
+    duration: "1h 50m",
+    rating: "A",
+    calidad: "480p",
+    genres: ["Romance","Fantasía","Anime","Animación"],
+    description:"Mitsuha es una adolescente que detesta su vida rural en el campo. Por otro lado, Taki es un chico que vive en Tokio y sueña con ser un artista o un arquitecto. Los destinos de estos jóvenes se entrelazan la noche en que dos estrellas caen del cielo, y comienzan a intercambiar sus cuerpos de la noche a la mañana. Con el pasar del tiempo, desarrollan maneras de comunicarse entre ellos y un creciente anhelo de conocerse en persona.",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters/your-name.webp",
+    movie: "https://drive.google.com/file/d/1ZdoZnu26R0NUr3JP69qKcYs9tobgAxJR/preview"
+},
+{
+    id: "the-monkey",
+    title: "El Mono",
+    year: 2025,
+    duration: "1h 38m",
+    rating: "B-15",
+    calidad: "1060p",
+    genres: ["Terror"],
+    description:"Dos hermanos gemelos encuentran un misterioso mono de cuerda y una serie de muertes atroces separan a su familia. Veinticinco años más tarde, el mono reanuda su macabra trayectoria, obligando a los hermanos separados a enfrentarse al juguete maldito.",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters/the-monkey.webp",
+    movie: "https://drive.google.com/file/d/1qIld9JeSOp3iCoy_nwEVwq5CTm79tcDf/preview"
+},
+{
+    id: "where-hope-grows",
+    title: "Dónde Crece La Esperanza",
+    year: 2014,
+    duration: "1h 35m",
+    rating: "B",
+    calidad: "1060p",
+    genres: ["Deportes","Drama"],
+    keywords: [
+    "el poder de la esperanza"
+    ],
+    description:"Un jugador de béisbol profesional, cuya carrera ha sido truncada por problemas personales, se ve repentinamente fortalecido por un joven con síndrome de Down que trabaja en el almacén local.",
+    trailerUrl: "trailers/el-poder-de-la-esperanza.mp4",
+    image: image,
+    post: "posters/where-hope-grows.webp",
+    movie: "https://drive.google.com/file/d/1e2hRpDECb77HHVmEVR0lx9qb5xHaM9Y-/preview"
+},
+{
+    id: "hoppers",
+    title: "Hoppers: Operación Castor | Próximamente",
+    year: 2026,
+    duration: "1h 44m",
+    rating: "B",
+    calidad: "1060p",
+    genres: ["Comedia","Ciencia Ficción"],
+    description:"...",
+    trailerUrl: "trailers/",
+    image: "posters/hoppers-2026",
+    post: "posters/hoppers-2026.webp",
+    movie: "..."
+},
+{
+    id: "movie-61_master-of-universe",
+    title: "Amos del Universo | Próximamente",
+    year: 2026,
+    duration: "0h",
+    rating: "B",
+    calidad: "1060p",
+    genres: ["..."],
+    description:"...",
+    trailerUrl: "trailers/",
+    image: image,
+    post: "posters/master-of-universe.webp",
+    movie: "..."
+},
+{
+    id: "jeepers-creepers",
+    title: "Jeepers Creepers",
+    year: 2001,
+    duration: "1h 30m",
+    rating: "C",
+    calidad: "720p",
+    genres: ["Terror","Misterio"],
+    description:"Trish y Darry, dos hermanos universitarios, viajan por carretera para ir a visitar a sus padres. Por el camino sintonizan una canción que anuncia la presencia de una criatura aterradora, un ser demencial que quiere algo de ellos.",
+    keywords:[
+      "El Demonio"
+    ],
+    trailerUrl: "trailers/",
+    image: "images/jeepers-creepers.webp",
+    post: "posters/jeepers-creepers.webp",
+    movie: "https://drive.google.com/file/d/1bjwD_wXros0Gp07L5sKCNDCOMYeNBBT5/preview",
+    estreno:"maraton"
 }
 ];
 
