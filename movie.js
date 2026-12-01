@@ -4,7 +4,7 @@ function goBack(e) {
     if (window.history.length > 1) {
         window.history.back();
     } else {
-        window.location.href = "index.php";
+        window.location.href = "index.html";
     }
 }
 
@@ -598,7 +598,7 @@ related.forEach(m => {
     `;
 
     item.addEventListener("click", () => {
-        window.location.href = "movie.php?id=" + m.id;
+        window.location.href = "movie.html?id=" + m.id;
     });
 
     track.appendChild(item);
