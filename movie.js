@@ -4,7 +4,7 @@ function goBack(e) {
     if (window.history.length > 1) {
         window.history.back();
     } else {
-        window.location.href = "index.html";
+        window.location.href = "index.php";
     }
 }
 
@@ -26,7 +26,6 @@ if (!movie) {
 
     throw new Error('Movie not found');
 }
-
 // ==========================================
 // INFORMACIÓN DE LA PELÍCULA
 // ==========================================
@@ -34,11 +33,27 @@ if (!movie) {
 const titleElement = qs('#title');
 
 if (movie.logo && movie.logo.trim() !== "") {
+
     titleElement.innerHTML = `
-        <img src="${movie.logo}" alt="${movie.title}" class="movie-logo">
+        <a
+            href="movie.php?id=${encodeURIComponent(movie.id)}"
+            class="movie-logo-link"
+            aria-label="Abrir ${movie.title}"
+            title="${movie.title}"
+        >
+            <span
+                class="movie-logo"
+                style="background-image: url('${movie.logo}')"
+                role="img"
+                aria-label="${movie.title}"
+            ></span>
+        </a>
     `;
+
 } else {
+
     titleElement.textContent = movie.title;
+
 }
 
 qs('#meta').textContent =
@@ -46,8 +61,6 @@ qs('#meta').textContent =
 
 qs('#description').textContent =
     movie.description || "Sin descripción disponible.";
-
-
 // ==========================================
 // TRÁILER DE FONDO
 // ==========================================
@@ -136,61 +149,181 @@ toggleMute.addEventListener('click', () => {
         : "iconos/mudo.png";
 });
 
-
-// ==========================================
-// COMPARTIR PELÍCULA
-// ==========================================
+ // ==========================================
+ // COMPARTIR PELÍCULA
+ // ==========================================
 
 const shareBtn = document.getElementById("shareBtn");
+const shareModal = document.getElementById("shareModal");
 
-shareBtn.addEventListener("click", openShareMenu);
+
+// Botón principal de compartir
+shareBtn.addEventListener("click", async () => {
+
+    const currentUrl = window.location.href;
+    const currentTitle = movie.title;
+
+    // Compartir nativo (móviles y navegadores compatibles)
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share({
+
+                title: currentTitle,
+
+                text: `¡Mira esta película en ShareFilms: ${currentTitle}!`,
+
+                url: currentUrl
+
+            });
+
+            console.log("Película compartida correctamente.");
+
+        } catch (err) {
+
+            if (err.name === "AbortError") {
+                console.log("Compartir cancelado.");
+            } else {
+                console.error("Error al compartir:", err);
+            }
+
+        }
+
+    }
+
+    // Navegadores sin compartir nativo
+    else {
+
+        openShareMenu();
+
+    }
+
+});
+
+
+// ==========================================
+// MODAL SHARE
+// ==========================================
 
 function openShareMenu() {
-    const modal = document.getElementById("shareModal");
 
-    modal.style.display = "flex";
+    shareModal.style.display = "flex";
 
-    const url = encodeURIComponent(window.location.href);
+    const currentUrl = window.location.href;
+    const currentTitle = movie.title;
 
+
+    // WhatsApp
     document.getElementById("shareWhatsapp").href =
-        "https://wa.me/?text=" + url;
+        `https://wa.me/?text=${encodeURIComponent(
+            `*Mira esta película en ShareFilms*\n*${currentTitle}*\n${currentUrl}`
+        )}`;
 
+
+    // Facebook
     document.getElementById("shareFacebook").href =
-        "https://www.facebook.com/sharer/sharer.php?u=" + url;
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+            currentUrl
+        )}`;
+
 }
 
+
+// ==========================================
+// CERRAR MODAL
+// ==========================================
 
 function closeShareMenu() {
-    document.getElementById("shareModal").style.display = "none";
+
+    shareModal.style.display = "none";
+
 }
 
 
-// Copiar enlace
-document.getElementById("copyLink").addEventListener("click", () => {
-    const url = window.location.href;
+// ==========================================
+// COPIAR ENLACE
+// ==========================================
 
-    navigator.clipboard.writeText(url)
-        .then(() => {
-            alert("✔ Enlace copiado al portapapeles");
+document.getElementById("copyLink").addEventListener("click", async () => {
+
+    const currentUrl = window.location.href;
+
+    try {
+
+        await navigator.clipboard.writeText(currentUrl);
+
+        alert("✔ Link copiado");
+
+        closeShareMenu();
+
+    } catch (err) {
+
+        // Método alternativo
+        const input = document.createElement("textarea");
+
+        input.value = currentUrl;
+
+        document.body.appendChild(input);
+
+        input.select();
+
+        const copied = document.execCommand("copy");
+
+        input.remove();
+
+        if (copied) {
+
+            alert("✔ Link copiado");
+
             closeShareMenu();
-        })
-        .catch(err => {
-            console.error("Error al copiar:", err);
-            alert("No se pudo copiar el enlace");
-        });
+
+        } else {
+
+            alert("No se pudo copiar el enlace.");
+
+        }
+
+    }
+
 });
 
 
-// Compartir en Facebook
-document.getElementById("shareFacebook").addEventListener("click", () => {
-    const url = encodeURIComponent(window.location.href);
+// ==========================================
+// CERRAR AL HACER CLICK FUERA
+// ==========================================
+
+window.addEventListener("click", e => {
+
+    if (e.target === shareModal) {
+
+        closeShareMenu();
+
+    }
+
+});
+
+
+// ==========================================
+// COMPARTIR EN FACEBOOK
+// ==========================================
+
+document.getElementById("shareFacebook").addEventListener("click", e => {
+
+    e.preventDefault();
+
+    const currentUrl = encodeURIComponent(window.location.href);
 
     const facebookUrl =
-        `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+        `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`;
 
-    window.open(facebookUrl, "_blank");
+    window.open(
+        facebookUrl,
+        "_blank",
+        "width=600,height=500"
+    );
+
 });
-
 
 // ==========================================
 // REPRODUCIR PELÍCULA
@@ -552,15 +685,12 @@ if (submitComment && commentText) {
 
 // Mostrar comentarios al abrir la película
 loadComments();
-
-
 // ==========================================
 // CARRUSEL DE PELÍCULAS RELACIONADAS
 // ==========================================
 
 // Encontrar índice de la película actual
 const currentIndex = MOVIES.findIndex(m => m.id === movie.id);
-
 
 // Crear lista de películas relacionadas
 let related = [];
@@ -578,33 +708,36 @@ if (currentIndex !== -1) {
 
 }
 
-
 // Limitar cuántas mostrar
 related = related.slice(0, 15);
-
 
 // Crear tarjetas
 const track = document.getElementById("relatedCarousel");
 
 related.forEach(m => {
 
-    const item = document.createElement("div");
+    const link = document.createElement("a");
 
-    item.className = "carousel-item";
+    link.className = "carousel-item";
+    link.href = `movie.html?id=${encodeURIComponent(m.id)}`;
+    link.title = `Ver ${m.title}`;
 
-    item.innerHTML = `
-        <img src="${m.post || m.image}" alt="${m.title}">
-        <span>${m.title}</span>
-    `;
+    const image = document.createElement("div");
 
-    item.addEventListener("click", () => {
-        window.location.href = "movie.html?id=" + m.id;
-    });
+    image.className = "carousel-image";
+    image.style.backgroundImage =
+        `url("${m.post || m.image}")`;
 
-    track.appendChild(item);
+    const title = document.createElement("span");
+
+    title.textContent = m.title;
+
+    link.appendChild(image);
+    link.appendChild(title);
+
+    track.appendChild(link);
 
 });
-
 
 // ==========================================
 // LÓGICA DEL CARRUSEL
@@ -710,40 +843,67 @@ track.addEventListener("mouseup", e => {
     }
 
 });
-
-
 // ==========================================
 // CARRUSEL AMAZON PRIME
 // ==========================================
 
 const galleryTrack = document.getElementById("galleryCarousel");
 
-
-// Usar PRIME_MOVIES desde publicidad.js
+// Crear tarjetas
 PRIME_MOVIES.forEach(m => {
 
     const item = document.createElement("div");
 
     item.className = "carousel-item prime-card";
 
-    item.innerHTML = `
-        <img src="${m.image}" alt="${m.title}">
+    // Imagen como fondo CSS
+    const link = document.createElement("a");
 
-        <div class="prime-info">
-            <strong class="prime-title">${m.title}</strong>
-            <p class="prime-sub">Disponible en Amazon Prime</p>
+    link.className = "prime-image-link";
+    link.href = m.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = `Ver ${m.title}`;
 
-            <button class="prime-btn" onclick="window.open('${m.link}', '_blank')">
-                Ver más
-            </button>
-        </div>
-    `;
+    const image = document.createElement("div");
+
+    image.className = "prime-image";
+    image.style.backgroundImage = `url("${m.image}")`;
+
+    link.appendChild(image);
+
+    const info = document.createElement("div");
+
+    info.className = "prime-info";
+
+    const title = document.createElement("strong");
+
+    title.className = "prime-title";
+    title.textContent = m.title;
+
+    const subtitle = document.createElement("p");
+
+    subtitle.className = "prime-sub";
+    subtitle.textContent = "Disponible en Amazon Prime";
+
+    const button = document.createElement("a");
+
+    button.className = "prime-btn";
+    button.href = m.link;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+    button.textContent = "Ver más";
+
+    info.appendChild(title);
+    info.appendChild(subtitle);
+    info.appendChild(button);
+
+    item.appendChild(link);
+    item.appendChild(info);
 
     galleryTrack.appendChild(item);
 
 });
-
-
 // ==========================================
 // LÓGICA CARRUSEL AMAZON PRIME
 // ==========================================
