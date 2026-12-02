@@ -4,7 +4,7 @@ function goBack(e) {
     if (window.history.length > 1) {
         window.history.back();
     } else {
-        window.location.href = "index.php";
+        window.location.href = "index.html";
     }
 }
 
@@ -145,8 +145,8 @@ toggleMute.addEventListener('click', () => {
     bgVideo.muted = !bgVideo.muted;
 
     muteIcon.src = bgVideo.muted
-        ? "iconos/vol.png"
-        : "iconos/mudo.png";
+        ? "icons/vol.png"
+        : "icons/mudo.png";
 });
 
  // ==========================================
@@ -229,7 +229,6 @@ function openShareMenu() {
 
 }
 
-
 // ==========================================
 // CERRAR MODAL
 // ==========================================
@@ -239,7 +238,6 @@ function closeShareMenu() {
     shareModal.style.display = "none";
 
 }
-
 
 // ==========================================
 // COPIAR ENLACE
@@ -287,7 +285,6 @@ document.getElementById("copyLink").addEventListener("click", async () => {
     }
 
 });
-
 
 // ==========================================
 // CERRAR AL HACER CLICK FUERA
@@ -374,12 +371,12 @@ let state = {
 function applyVoteVisual() {
 
     likeIcon.src = state.userVote === 1
-        ? "iconos/like.png"
-        : "iconos/un-like.png";
+        ? "icons/like.png"
+        : "icons/un-like.png";
 
     dislikeIcon.src = state.userVote === -1
-        ? "iconos/dislike.png"
-        : "iconos/un-dislike.png";
+        ? "icons/dislike.png"
+        : "icons/un-dislike.png";
 
     likeBtn.style.opacity =
         state.userVote === 1 ? "1" : "0.6";
